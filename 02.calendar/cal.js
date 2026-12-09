@@ -18,11 +18,10 @@ const space = "   ".repeat(firstDate.weekday % 7);
 let calendar = space;
 
 for (let date = firstDate; date <= lastDate; date = date.plus({ days: 1 })) {
-  calendar += date.day.toString().padStart(2) + " ";
-
-  if (date.weekday === 6 || date.hasSame(lastDate, "day")) {
-    calendar += "\n";
-  }
+  const isSaturday = date.weekday === 6;
+  const isLastDay = date.day === lastDate.day;
+  const separator = isSaturday || isLastDay ? "\n" : " ";
+  calendar += date.day.toString().padStart(2) + separator;
 }
 
 console.log(`${month}月 ${year}`.padStart(14));
