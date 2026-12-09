@@ -24,6 +24,9 @@ for (let date = firstDate; date <= lastDate; date = date.plus({ days: 1 })) {
   calendar += date.day.toString().padStart(2) + separator;
 }
 
-console.log(`${month}月 ${year}`.padStart(14));
-console.log("日 月 火 水 木 金 土");
+const title = firstDate.setLocale("en").toFormat("MMMM yyyy");
+const width = 20;
+const padding = Math.floor((width - title.length) / 2);
+console.log(" ".repeat(padding) + title);
+console.log("Su Mo Tu We Th Fr Sa");
 process.stdout.write(calendar);
