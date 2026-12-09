@@ -14,8 +14,8 @@ const year = args.year ? args.year : today.year;
 const month = args.month ? args.month : today.month;
 const firstDate = DateTime.local(year, month, 1);
 const lastDate = firstDate.endOf("month");
-const space = "   ".repeat(firstDate.weekday % 7);
-let calendar = space;
+let calendar = "";
+calendar += "   ".repeat(firstDate.weekday % 7);
 
 for (let date = firstDate; date <= lastDate; date = date.plus({ days: 1 })) {
   const isSaturday = date.weekday === 6;
