@@ -13,14 +13,14 @@ const args = minimist(process.argv.slice(2), {
 const year = args.year ? args.year : today.year;
 const month = args.month ? args.month : today.month;
 const firstDate = DateTime.local(year, month, 1);
-const lastDay = firstDate.endOf("month").day;
+const lastDate = firstDate.endOf("month");
 const space = "   ".repeat(firstDate.weekday % 7);
 let calendar = space;
 
-for (let day = firstDate.day; day <= lastDay; day++) {
-  calendar += day.toString().padStart(2) + " ";
+for (let date = firstDate; date <= lastDate; date = date.plus({ days: 1 })) {
+  calendar += date.day.toString().padStart(2) + " ";
 
-  if (DateTime.local(year, month, day).weekday === 6 || day === lastDay) {
+  if (date.weekday === 6 || date.hasSame(lastDate, "day")) {
     calendar += "\n";
   }
 }
