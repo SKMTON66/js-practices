@@ -14,10 +14,7 @@ async function errorRun() {
   try {
     await run(db, "INSERT INTO books (title) VALUES (?)", [null]);
   } catch (err) {
-    if (
-      err.message ===
-      "SQLITE_CONSTRAINT: NOT NULL constraint failed: books.title"
-    ) {
+    if (err.code === "SQLITE_CONSTRAINT") {
       console.error("レコード追加時のエラーメッセージ：", err.message);
     } else {
       throw err;
@@ -27,7 +24,7 @@ async function errorRun() {
   try {
     await get(db, "SELECT * FROM missing_table");
   } catch (err) {
-    if (err.message === "SQLITE_ERROR: no such table: missing_table") {
+    if (err.code === "SQLITE_ERROR") {
       console.error("レコード取得時のエラーメッセージ：", err.message);
     } else {
       throw err;
