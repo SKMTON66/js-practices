@@ -18,7 +18,9 @@ export default class MemoRepository {
   }
 
   async findAll() {
-    const rows = await this.#all("SELECT id, content FROM memos");
+    const rows = await this.#all(
+      "SELECT id, content FROM memos ORDER BY id ASC",
+    );
     return rows.map((row) => new Memo(row.id, row.content));
   }
 
