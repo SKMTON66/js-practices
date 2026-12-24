@@ -43,6 +43,11 @@ export default class MemoApp {
     }
     const content = lines.join("\n");
 
+    if (content.trim() === "") {
+      console.log("Cannot save an empty memo");
+      return;
+    }
+
     await this.#repository.save(content);
   }
 
