@@ -11,4 +11,8 @@ const options = Object.keys(args).filter((key) => key !== "_");
 const repository = new MemoRepository(db);
 const memoApp = new MemoApp(repository, options);
 
-await memoApp.run();
+try {
+  await memoApp.run();
+} finally {
+  await db.close;
+}
